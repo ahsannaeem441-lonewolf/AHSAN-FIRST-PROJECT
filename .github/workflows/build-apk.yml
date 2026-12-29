@@ -1,0 +1,84 @@
+name: Build Android APK (Pixel 7 Pro)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK (API 35 for Capacitor 7)
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK Platform 35 & Build Tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Prepare web assets inside www/
+        run: |
+          rm -rf www
+          mkdir -p www/icons
+          cp index.html styles.css data.js app.js manifest.json sw.js www/
+          cp icons/*.png www/icons/
+
+      - name: Initialize Capacitor 7 Android project
+        run: |
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npx cap add android
+          # Ensure internet permission is present in AndroidManifest.xml
+          grep -q 'android.permission.INTERNET' android/app/src/main/AndroidManifest.xml || \
+            sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET" />\n    <application|' android/app/src/main/AndroidManifest.xml
+          npx cap sync android
+
+      - name: Copy app launcher icons
+        run: |
+          RES="android/app/src/main/res"
+          declare -A SIZES=( [mipmap-mdpi]=48 [mipmap-hdpi]=72 [mipmap-xhdpi]=96 [mipmap-xxhdpi]=144 [mipmap-xxxhdpi]=192 )
+          declare -A FGS=( [mipmap-mdpi]=108 [mipmap-hdpi]=162 [mipmap-xhdpi]=216 [mipmap-xxhdpi]=324 [mipmap-xxxhdpi]=432 )
+          for dir in "${!SIZES[@]}"; do
+            mkdir -p "$RES/$dir"
+            if command -v convert >/dev/null 2>&1; then
+              convert icons/icon-512.png -resize "${SIZES[$dir]}x${SIZES[$dir]}" "$RES/$dir/ic_launcher.png"
+              convert icons/icon-512.png -resize "${SIZES[$dir]}x${SIZES[$dir]}" "$RES/$dir/ic_launcher_round.png"
+              convert icons/icon-maskable-512.png -resize "${FGS[$dir]}x${FGS[$dir]}" "$RES/$dir/ic_launcher_foreground.png"
+            else
+              cp icons/icon-512.png "$RES/$dir/ic_launcher.png"
+              cp icons/icon-512.png "$RES/$dir/ic_launcher_round.png"
+              cp icons/icon-maskable-512.png "$RES/$dir/ic_launcher_foreground.png"
+            fi
+          done
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Verify APK exists & Upload Artifact
+        run: ls -lh android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload VigilaTrack APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VigilaTrack-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
