@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f6b6e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="VigilaTrack" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>VigilaTrack — Global PhD &amp; Scholarship Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">VigilaTrack</div>
+          <div class="brand-sub">PhD &amp; Scholarship Hub</div>
+        </div>
+        <button class="icon-btn mobile-only sidebar-close" id="sidebarCloseBtn" title="Close menu" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="programs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Universities</span>
+          <span class="nav-badge" id="navProgramCount">0</span>
+        </button>
+        <button class="nav-item" data-view="explorer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>World Live</span>
+          <span class="nav-badge" id="navLiveBadge">LIVE</span>
+        </button>
+        <button class="nav-item" data-view="requirements">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Requirements Hub</span>
+          <span class="nav-badge warn" id="navMissingCount">0</span>
+        </button>
+        <button class="nav-item" data-view="calendar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Deadlines &amp; Calendar</span>
+        </button>
+        <button class="nav-item" data-view="supervisors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Supervisors</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Reminders &amp; Data</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-profile">
+        <div class="profile-pill" id="sidebarProfileCard">
+          <div class="profile-avatar">PV</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="sidebarUserName">MPhil Graduate</div>
+            <div class="profile-role" id="sidebarUserThesis">Pharmacovigilance</div>
+          </div>
+        </div>
+        <div class="sidebar-footer-actions">
+          <button class="btn-subtle btn-sm" id="exportIcsQuickBtn" title="Export deadlines to Google/Outlook/Apple Calendar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export .ICS
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" title="Toggle light/dark theme" aria-label="Toggle theme">
+            <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="menuToggleBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Global PhD deadlines, scholarships &amp; live internet search</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="net-chip" id="netStatusChip" title="Internet sync status">Offline</span>
+          <button class="btn-secondary btn-sm" id="installPwaBtn" style="display:none">Install App</button>
+          <span class="today-chip" id="todayChip"></span>
+          <div class="reminder-bell-wrap">
+            <button class="icon-btn bell-btn" id="reminderBellBtn" title="Due reminders" aria-label="Due reminders">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="bell-dot" id="bellCount" style="display:none">0</span>
+            </button>
+            <div class="reminder-popover" id="reminderPopover" hidden>
+              <div class="popover-head">
+                <strong>Reminders &amp; Alerts</strong>
+                <button class="link-btn" id="enableNotifPopoverBtn">Browser Alerts</button>
+              </div>
+              <div class="popover-list" id="reminderPopoverList"></div>
+            </div>
+          </div>
+          <button class="btn-primary" id="addProgramTopBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add University</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- View: Dashboard -->
+        <section class="view active" id="view-dashboard" data-title="Dashboard" data-subtitle="Your upcoming European &amp; Asian PhD deadlines &amp; scholarship readiness">
+          <div id="urgentBanner"></div>
+
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <div class="dashboard-grid">
+            <div class="card span-2">
+              <div class="card-head">
+                <div>
+                  <h2>Next Deadlines</h2>
+                  <p class="muted">Sorted by soonest deadline — click any program to open its requirement checklist</p>
+                </div>
+                <button class="link-btn" data-jump="programs">View all &rarr;</button>
+              </div>
+              <div id="upcomingDeadlinesList" class="deadline-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Readiness by Category</h2>
+                  <p class="muted">Completed vs. remaining requirements</p>
+                </div>
+                <button class="link-btn" data-jump="requirements">Open Hub &rarr;</button>
+              </div>
+              <div id="categoryReadinessList" class="readiness-list"></div>
+            </div>
+
+            <div class="card span-2">
+              <div class="card-head">
+                <div>
+                  <h2>Priority Missing Requirements</h2>
+                  <p class="muted">Unchecked items needed for your nearest active deadlines</p>
+                </div>
+                <button class="link-btn" data-jump="requirements">See full matrix &rarr;</button>
+              </div>
+              <div id="priorityMissingList" class="missing-compact-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Application Pipeline</h2>
+                  <p class="muted">Where each university stands</p>
+                </div>
+              </div>
+              <div id="pipelineBreakdown" class="pipeline-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Universities & Programs -->
+        <section class="view" id="view-programs" data-title="Universities &amp; Scholarships" data-subtitle="Manage target European &amp; Asian PhD programs, deadlines, funding, and statuses">
+          <div class="toolbar card">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="programSearch" placeholder="Search university, scholarship, country, keyword..." />
+            </div>
+            <div class="filter-row">
+              <select id="filterRegion" aria-label="Filter by region">
+                <option value="">All Regions</option>
+                <option value="Europe">Europe</option>
+                <option value="Asia">Asia (incl. China)</option>
+                <option value="UK">UK</option>
+                <option value="North America">North America</option>
+                <option value="Oceania">Australia &amp; NZ</option>
+                <option value="Middle East &amp; Turkey">Middle East &amp; Turkey</option>
+                <option value="Africa">Africa</option>
+                <option value="Latin America">Latin America</option>
+              </select>
+              <select id="filterCountry" aria-label="Filter by country">
+                <option value="">All Countries</option>
+              </select>
+              <select id="filterFunding" aria-label="Filter by funding type">
+                <option value="">All Funding Types</option>
+                <option value="Scholarship">Scholarship</option>
+                <option value="Salaried PhD">Salaried PhD</option>
+                <option value="EU Network">EU Network</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+              <select id="filterStatus" aria-label="Filter by status">
+                <option value="">All Statuses</option>
+              </select>
+              <select id="filterPriority" aria-label="Filter by priority">
+                <option value="">All Priorities</option>
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+              </select>
+              <select id="sortPrograms" aria-label="Sort programs">
+                <option value="deadline">Sort: Soonest Deadline</option>
+                <option value="progress">Sort: Lowest Readiness</option>
+                <option value="priority">Sort: Priority</option>
+                <option value="country">Sort: Country</option>
+                <option value="name">Sort: University A–Z</option>
+              </select>
+              <div class="view-toggle" role="group" aria-label="Layout toggle">
+                <button class="toggle-btn active" id="viewCardsBtn" title="Card view" aria-label="Card view">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </button>
+                <button class="toggle-btn" id="viewTableBtn" title="Table view" aria-label="Table view">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="programsResultsMeta" class="results-meta"></div>
+          <div id="programsContainer" class="program-grid"></div>
+        </section>
+
+        <!-- View: World Explorer (Live Internet Search & Daily Feed) -->
+        <section class="view" id="view-explorer" data-title="World Explorer (Live)" data-subtitle="Search 100,000+ universities worldwide &amp; auto-sync new pharmacovigilance research daily">
+          <div class="card sync-hero">
+            <div class="sync-hero-main">
+              <div>
+                <h2>Daily Internet Sync</h2>
+                <p class="muted" id="syncStatusSummary">Checks OpenAlex live API daily for the newest pharmacovigilance research, active supervisors worldwide, and any configured remote deadline feed.</p>
+              </div>
+              <div class="btn-row">
+                <button class="btn-primary btn-sm" id="syncNowBtn">Sync Now</button>
+                <button class="btn-secondary btn-sm" data-jump="settings">Sync Settings</button>
+              </div>
+            </div>
+            <div class="sync-honesty">
+              <strong>Real-data note:</strong> Live search covers <strong>100,000+ real universities</strong> &amp; daily publications via OpenAlex (free, no key). Individual university PDFs/embassy deadlines change unpredictably without a universal API, so use the one-tap official search portals below (or plug in a remote JSON feed URL) to confirm exact dates.
+            </div>
+          </div>
+
+          <div class="tabs-bar">
+            <button class="tab-btn active" data-exp-tab="universities">Search All World Universities</button>
+            <button class="tab-btn" data-exp-tab="papers">Daily Pharmacovigilance Feed</button>
+            <button class="tab-btn" data-exp-tab="portals">Live Scholarship Portals</button>
+          </div>
+
+          <div id="expTabUniversities" class="exp-tab-pane active">
+            <div class="toolbar card">
+              <form id="worldUnivSearchForm" class="world-search-form">
+                <input type="search" id="worldUnivQuery" placeholder="Search any university in the world (e.g., Toronto, Sao Paulo, Cairo, Karachi, Tokyo, Pharmacy)..." />
+                <input type="text" id="worldUnivCountry" placeholder="Country code (optional, e.g. US, CN, DE, GB, PK, AU)" maxlength="2" style="width:130px;text-transform:uppercase" />
+                <button type="submit" class="btn-primary btn-sm">Search Live</button>
+              </form>
+            </div>
+            <div id="worldUnivMeta" class="results-meta"></div>
+            <div id="worldUnivResults" class="program-grid"></div>
+          </div>
+
+          <div id="expTabPapers" class="exp-tab-pane">
+            <div class="toolbar card">
+              <form id="livePapersForm" class="world-search-form">
+                <input type="search" id="livePaperQuery" value="pharmacovigilance drug safety" placeholder="Topic (e.g., pharmacovigilance, signal detection, pharmacoepidemiology)" />
+                <button type="submit" class="btn-primary btn-sm">Fetch Latest</button>
+              </form>
+            </div>
+            <div id="livePapersMeta" class="results-meta"></div>
+            <div id="livePapersResults" class="matrix-stack"></div>
+          </div>
+
+          <div id="expTabPortals" class="exp-tab-pane">
+            <div id="livePortalsGrid" class="backup-grid"></div>
+          </div>
+        </section>
+
+        <!-- View: Requirements Hub -->
+        <section class="view" id="view-requirements" data-title="Requirements Hub" data-subtitle="Never miss a single scholarship document, attestation, test score, or supervisor letter">
+          <div class="tabs-bar">
+            <button class="tab-btn active" data-req-tab="master">Master Document Vault</button>
+            <button class="tab-btn" data-req-tab="missing">Missing Across Universities</button>
+            <div class="tabs-right">
+              <button class="btn-secondary btn-sm" id="addMasterDocBtn">+ Add Master Document</button>
+            </div>
+          </div>
+
+          <div id="reqTabMaster" class="req-tab-pane active">
+            <div class="card info-strip">
+              <strong>How this works:</strong> Track your reusable PhD documents here (MPhil transcripts, IELTS expiry, CV, Pharmacovigilance thesis abstract, coding portfolio, etc.). Click <strong>Sync to All</strong> on any Ready document to automatically check off matching requirements across your universities.
+            </div>
+            <div id="masterDocsContainer" class="master-docs-grid"></div>
+          </div>
+
+          <div id="reqTabMissing" class="req-tab-pane">
+            <div class="toolbar card">
+              <div class="filter-row">
+                <select id="reqFilterCategory" aria-label="Filter requirements by category">
+                  <option value="">All Categories</option>
+                </select>
+                <select id="reqFilterProgram" aria-label="Filter requirements by university">
+                  <option value="">All Universities</option>
+                </select>
+                <select id="reqFilterState" aria-label="Filter completion state">
+                  <option value="missing">Missing Only</option>
+                  <option value="all">All Items</option>
+                  <option value="done">Completed Only</option>
+                </select>
+                <button class="btn-secondary btn-sm" id="reqExpandAllBtn">Expand / Collapse</button>
+              </div>
+            </div>
+            <div id="missingMatrixContainer" class="matrix-stack"></div>
+          </div>
+        </section>
+
+        <!-- View: Deadlines & Calendar -->
+        <section class="view" id="view-calendar" data-title="Deadlines &amp; Calendar" data-subtitle="Visual timeline of application deadlines, portal openings, and scholarship windows">
+          <div class="card cal-toolbar">
+            <div class="cal-nav">
+              <button class="icon-btn" id="calPrevBtn" aria-label="Previous month">&lsaquo;</button>
+              <h2 id="calMonthLabel">December 2026</h2>
+              <button class="icon-btn" id="calNextBtn" aria-label="Next month">&rsaquo;</button>
+              <button class="btn-secondary btn-sm" id="calTodayBtn">Today</button>
+            </div>
+            <div class="cal-actions">
+              <span class="legend-item"><span class="dot fixed"></span>Fixed</span>
+              <span class="legend-item"><span class="dot est"></span>Estimated</span>
+              <span class="legend-item"><span class="dot rolling"></span>Rolling Check</span>
+              <span class="legend-item"><span class="dot open"></span>Portal Opens</span>
+              <button class="btn-primary btn-sm" id="exportIcsBtn">Export .ICS Calendar</button>
+            </div>
+          </div>
+
+          <div class="calendar-layout">
+            <div class="card cal-card">
+              <div class="cal-weekdays">
+                <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+              </div>
+              <div class="cal-grid" id="calendarGrid"></div>
+            </div>
+
+            <div class="card cal-side">
+              <div class="card-head">
+                <h2 id="calSideTitle">Month Agenda</h2>
+              </div>
+              <div id="calAgendaList" class="agenda-list"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 18px;">
+            <div class="card-head">
+              <div>
+                <h2>Full Yearly Deadline Timeline</h2>
+                <p class="muted">Every active program grouped by month so you can plan supervisor outreach 4–6 months ahead</p>
+              </div>
+            </div>
+            <div id="yearlyTimeline" class="timeline-grouped"></div>
+          </div>
+        </section>
+
+        <!-- View: Supervisors -->
+        <section class="view" id="view-supervisors" data-title="Supervisor Outreach" data-subtitle="Most European scholarships (DAAD, Swiss ESKAS, Eiffel, FWO) require supervisor agreement first">
+          <div class="supervisor-layout">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Supervisor Tracker</h2>
+                  <p class="muted">Track professors, outreach dates, replies, and follow-up reminders</p>
+                </div>
+                <select id="supFilterStatus" aria-label="Filter supervisor status">
+                  <option value="">All Outreach States</option>
+                  <option value="Not Contacted">Not Contacted</option>
+                  <option value="Draft Ready">Draft Ready</option>
+                  <option value="Sent">Sent</option>
+                  <option value="Follow-up Due">Follow-up Due</option>
+                  <option value="Meeting Scheduled">Meeting Scheduled</option>
+                  <option value="Confirmed Host">Confirmed Host</option>
+                  <option value="Declined">Declined</option>
+                </select>
+              </div>
+              <div id="supervisorTableWrap" class="table-wrap"></div>
+            </div>
+
+            <div class="card email-template-card">
+              <div class="card-head">
+                <div>
+                  <h2>Pharmacovigilance Cold Email Template</h2>
+                  <p class="muted">Pick a university to auto-fill, then copy straight into your email client</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="emailTemplateProgram">Target University / Program</label>
+                <select id="emailTemplateProgram"></select>
+              </div>
+              <div class="form-group">
+                <label for="emailSubjectBox">Subject Line</label>
+                <input type="text" id="emailSubjectBox" readonly />
+              </div>
+              <div class="form-group">
+                <label for="emailBodyBox">Email Body</label>
+                <textarea id="emailBodyBox" rows="12"></textarea>
+              </div>
+              <div class="btn-row">
+                <button class="btn-primary btn-sm" id="copyEmailBtn">Copy Email</button>
+                <button class="btn-secondary btn-sm" id="copySubjectBtn">Copy Subject</button>
+                <button class="btn-secondary btn-sm" id="resetEmailTemplateBtn">Reset Template</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Reminders & Data Settings -->
+        <section class="view" id="view-settings" data-title="Reminders &amp; Data" data-subtitle="Configure alerts, your applicant profile, backups, and exports">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-head"><h2>Your Applicant Profile</h2></div>
+              <form id="profileForm" class="stack-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="profName">Full Name</label>
+                    <input type="text" id="profName" placeholder="e.g., Dr. Ahsan / Your Name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profDegree">Degree</label>
+                    <input type="text" id="profDegree" placeholder="MPhil Pharmacy / Pharmacology" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="profThesis">MPhil Thesis Topic</label>
+                  <input type="text" id="profThesis" placeholder="Pharmacovigilance" />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="profGradDate">MPhil Completion Date</label>
+                    <input type="date" id="profGradDate" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profTargetIntake">Target PhD Intake</label>
+                    <input type="text" id="profTargetIntake" placeholder="e.g., Autumn 2027" />
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="profIeltsScore">English Test &amp; Score</label>
+                    <input type="text" id="profIeltsScore" placeholder="e.g., IELTS 7.0 (planned/taken)" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profIeltsExpiry">English Test Expiry Date</label>
+                    <input type="date" id="profIeltsExpiry" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="profSkills">Key Research &amp; Analysis Skills</label>
+                  <input type="text" id="profSkills" placeholder="e.g., Signal detection, MedDRA, ADR reporting, SPSS, R" />
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn-primary btn-sm">Save Profile</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h2>Reminder Preferences</h2></div>
+              <div class="stack-form">
+                <div class="notif-status-box" id="notifStatusBox"></div>
+                <div class="btn-row">
+                  <button class="btn-primary btn-sm" id="requestNotifPermBtn">Enable Browser Notifications</button>
+                  <button class="btn-secondary btn-sm" id="testNotifBtn">Send Test Alert</button>
+                </div>
+                <hr class="divider" />
+                <div class="form-group">
+                  <label>Default Reminder Intervals (days before each deadline)</label>
+                  <div class="chip-checkbox-row" id="defaultReminderChips"></div>
+                </div>
+                <div class="form-group">
+                  <label class="inline-check">
+                    <input type="checkbox" id="showStartupDigest" />
+                    <span>Show upcoming deadlines alert summary when I open the app</span>
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label for="icsAlarmDays">Calendar (.ICS) Alarm Days Before Deadline</label>
+                  <input type="text" id="icsAlarmDays" placeholder="e.g., 30, 14, 7, 1" />
+                  <small class="muted">Comma-separated list of days for VALARM alerts in Google/Outlook/Apple Calendar.</small>
+                </div>
+                <button class="btn-secondary btn-sm" id="saveReminderSettingsBtn">Save Reminder Settings</button>
+              </div>
+            </div>
+
+            <div class="card span-2">
+              <div class="card-head">
+                <div>
+                  <h2>Live Internet Sync &amp; Pixel 7 Pro / Android Install</h2>
+                  <p class="muted">Keep VigilaTrack updated daily over the internet and install it directly on your Google Pixel 7 Pro.</p>
+                </div>
+              </div>
+              <div class="settings-grid" style="gap:14px">
+                <div class="stack-form">
+                  <label class="inline-check">
+                    <input type="checkbox" id="autoDailySync" />
+                    <span>Auto-check internet daily when app opens (OpenAlex + remote feed)</span>
+                  </label>
+                  <div class="form-group">
+                    <label for="remoteFeedUrl">Optional Remote Deadlines JSON Feed URL</label>
+                    <input type="url" id="remoteFeedUrl" placeholder="https://example.com/vigilatrack-updates.json" />
+                    <small class="muted">If you host a JSON feed of updated deadlines, VigilaTrack merges updates automatically every 24h.</small>
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn-primary btn-sm" id="settingsSyncNowBtn">Sync Now</button>
+                    <button class="btn-secondary btn-sm" id="saveSyncSettingsBtn">Save Sync Settings</button>
+                  </div>
+                  <div class="soft" id="settingsLastSyncText"></div>
+                </div>
+                <div class="info-strip card" style="margin:0;display:flex;flex-direction:column;gap:8px">
+                  <strong>Install on Google Pixel 7 Pro:</strong>
+                  <ol style="margin:0;padding-left:18px;font-size:12.5px;display:flex;flex-direction:column;gap:5px">
+                    <li><strong>Fastest (PWA App):</strong> Upload this folder to GitHub Pages or Netlify Drop (free HTTPS), open it in Chrome on your Pixel 7 Pro, and tap <strong>"Install app"</strong>. It installs with its own icon, full-screen window &amp; offline mode!</li>
+                    <li><strong>Real Android <code>.apk</code> file:</strong> Upload this folder to a GitHub repo — the included <code>.github/workflows/build-apk.yml</code> automatically builds a real installable <strong>VigilaTrack.apk</strong> in the cloud for you to copy to your phone (no PC SDK needed!).</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="card span-2">
+              <div class="card-head">
+                <div>
+                  <h2>Backup, Export &amp; Maintenance</h2>
+                  <p class="muted">All changes auto-save in this browser automatically. Export a backup anytime so you never lose your progress.</p>
+                </div>
+              </div>
+              <div class="backup-grid">
+                <div class="backup-tile">
+                  <h3>Calendar (.ICS)</h3>
+                  <p class="muted">Import all university deadlines &amp; reminder alarms into Google Calendar, Outlook, or Apple Calendar.</p>
+                  <button class="btn-primary btn-sm" id="settingsExportIcsBtn">Download .ICS</button>
+                </div>
+                <div class="backup-tile">
+                  <h3>Full Backup (JSON)</h3>
+                  <p class="muted">Saves every university, custom requirement, master doc, supervisor log, and profile setting.</p>
+                  <button class="btn-secondary btn-sm" id="exportJsonBtn">Export Backup JSON</button>
+                </div>
+                <div class="backup-tile">
+                  <h3>Restore Backup</h3>
+                  <p class="muted">Load a previously exported VigilaTrack JSON file (replaces current local data after confirmation).</p>
+                  <label class="btn-secondary btn-sm file-btn">
+                    Import JSON
+                    <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+                  </label>
+                </div>
+                <div class="backup-tile">
+                  <h3>Spreadsheet (CSV)</h3>
+                  <p class="muted">Export a clean summary table for Excel or Google Sheets with readiness % and missing docs.</p>
+                  <button class="btn-secondary btn-sm" id="exportCsvBtn">Download CSV</button>
+                </div>
+                <div class="backup-tile">
+                  <h3>Print Summary Report</h3>
+                  <p class="muted">Generate a printable checklist &amp; deadline overview (use "Save as PDF" in your browser).</p>
+                  <button class="btn-secondary btn-sm" id="printReportBtn">Print / Save PDF</button>
+                </div>
+                <div class="backup-tile danger-tile">
+                  <h3>Reset to Curated Defaults</h3>
+                  <p class="muted">Restores the pre-loaded European pharmacovigilance PhD list &amp; master documents.</p>
+                  <button class="btn-danger btn-sm" id="resetDemoBtn">Reset Data</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit University Program -->
+  <div class="modal-backdrop" id="programModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="programModalTitle">
+      <div class="modal-head">
+        <h2 id="programModalTitle">Add University / Scholarship</h2>
+        <button class="icon-btn" data-close="programModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="programForm" class="modal-body stack-form">
+        <input type="hidden" id="pfId" />
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="pfUniversity">University / Consortium *</label>
+            <input type="text" id="pfUniversity" required placeholder="e.g., Utrecht University (UIPS)" />
+          </div>
+          <div class="form-group">
+            <label for="pfScholarship">Scholarship / Funding Scheme *</label>
+            <input type="text" id="pfScholarship" required placeholder="e.g., DAAD Doctoral Scholarship" />
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="pfRegion">Region</label>
+            <select id="pfRegion">
+              <option value="Europe">Europe</option>
+              <option value="Asia">Asia</option>
+              <option value="UK">UK</option>
+              <option value="North America">North America</option>
+              <option value="Oceania">Oceania</option>
+              <option value="Middle East &amp; Turkey">Middle East &amp; Turkey</option>
+              <option value="Africa">Africa</option>
+              <option value="Latin America">Latin America</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pfCountry">Country *</label>
+            <input type="text" id="pfCountry" required placeholder="e.g., China / Germany" />
+          </div>
+          <div class="form-group">
+            <label for="pfCity">City</label>
+            <input type="text" id="pfCity" placeholder="e.g., Nanjing / Heidelberg" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="pfFundingType">Funding Type</label>
+            <select id="pfFundingType">
+              <option value="Scholarship">Scholarship</option>
+              <option value="Salaried PhD">Salaried PhD</option>
+              <option value="EU Network">EU Network</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pfProgram">PhD Program / Research Group</label>
+            <input type="text" id="pfProgram" placeholder="e.g., PhD in Pharmacoepidemiology &amp; Clinical Pharmacology" />
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="pfDeadline">Deadline / Check Date *</label>
+            <input type="date" id="pfDeadline" required />
+          </div>
+          <div class="form-group">
+            <label for="pfDeadlineType">Deadline Type</label>
+            <select id="pfDeadlineType">
+              <option value="Fixed">Fixed Official Deadline</option>
+              <option value="Estimated">Estimated Annual Window</option>
+              <option value="Rolling">Rolling Vacancy Check</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pfPortalOpen">Portal Opens (Optional)</label>
+            <input type="date" id="pfPortalOpen" />
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="pfStatus">Status</label>
+            <select id="pfStatus"></select>
+          </div>
+          <div class="form-group">
+            <label for="pfPriority">Priority</label>
+            <select id="pfPriority">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pfDuration">Duration</label>
+            <input type="text" id="pfDuration" placeholder="e.g., 3–4 years" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="pfStipend">Stipend / Salary Details</label>
+            <input type="text" id="pfStipend" placeholder="e.g., €1,400/mo + insurance + travel" />
+          </div>
+          <div class="form-group">
+            <label for="pfTags">Focus Tags (comma-separated)</label>
+            <input type="text" id="pfTags" placeholder="Pharmacovigilance, Drug Safety, Real-World Data" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="pfUrl">Official Scholarship / Portal URL</label>
+            <input type="url" id="pfUrl" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label for="pfDeptUrl">Department / Job Board URL</label>
+            <input type="url" id="pfDeptUrl" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="pfSupName">Target Supervisor (PI)</label>
+            <input type="text" id="pfSupName" placeholder="e.g., Prof. Dr. ..." />
+          </div>
+          <div class="form-group">
+            <label for="pfSupEmail">Supervisor Email</label>
+            <input type="email" id="pfSupEmail" placeholder="professor@university.eu" />
+          </div>
+          <div class="form-group">
+            <label for="pfSupStatus">Outreach Status</label>
+            <select id="pfSupStatus">
+              <option value="Not Contacted">Not Contacted</option>
+              <option value="Draft Ready">Draft Ready</option>
+              <option value="Sent">Sent</option>
+              <option value="Follow-up Due">Follow-up Due</option>
+              <option value="Meeting Scheduled">Meeting Scheduled</option>
+              <option value="Confirmed Host">Confirmed Host</option>
+              <option value="Declined">Declined</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="pfSupFollowUp">Supervisor Follow-up Date</label>
+            <input type="date" id="pfSupFollowUp" />
+          </div>
+          <div class="form-group">
+            <label for="pfReminderDays">Custom Reminders (days before)</label>
+            <input type="text" id="pfReminderDays" placeholder="e.g., 60, 30, 14, 7, 1" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="pfNotes">Eligibility Notes &amp; Strategy</label>
+          <textarea id="pfNotes" rows="3" placeholder="Special rules, age limits, MPhil degree requirements, portal caveats..."></textarea>
+        </div>
+        <div class="form-group" id="pfAutoTemplateWrap">
+          <label class="inline-check">
+            <input type="checkbox" id="pfAutoTemplate" checked />
+            <span>Pre-populate standard PhD scholarship requirements checklist for this new entry</span>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close="programModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save University</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Drawer / Modal: Program Detail & Requirements Checklist -->
+  <div class="drawer-backdrop" id="detailDrawer" hidden>
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <div class="drawer-kicker" id="drawerKicker"></div>
+          <h2 id="drawerTitle"></h2>
+          <div class="drawer-sub" id="drawerSub"></div>
+        </div>
+        <button class="icon-btn" data-close="detailDrawer" aria-label="Close">&times;</button>
+      </div>
+      <div class="drawer-tabs">
+        <button class="tab-btn active" data-drawer-tab="checklist">Requirements Checklist</button>
+        <button class="tab-btn" data-drawer-tab="overview">Details &amp; Notes</button>
+        <button class="tab-btn" data-drawer-tab="reminders">Reminders</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Master Document -->
+  <div class="modal-backdrop" id="masterDocModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="masterDocModalTitle">
+      <div class="modal-head">
+        <h2 id="masterDocModalTitle">Add Master Document</h2>
+        <button class="icon-btn" data-close="masterDocModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="masterDocForm" class="modal-body stack-form">
+        <input type="hidden" id="mdId" />
+        <div class="form-group">
+          <label for="mdTitle">Document Name *</label>
+          <input type="text" id="mdTitle" required placeholder="e.g., IELTS Academic Score Report" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="mdCategory">Category</label>
+            <select id="mdCategory"></select>
+          </div>
+          <div class="form-group">
+            <label for="mdStatus">Status</label>
+            <select id="mdStatus">
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Ready">Ready</option>
+              <option value="Needs Update">Needs Update</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="mdExpiry">Expiry / Review Date (Optional)</label>
+            <input type="date" id="mdExpiry" />
+          </div>
+          <div class="form-group">
+            <label for="mdLocation">File Folder / Link Note</label>
+            <input type="text" id="mdLocation" placeholder="e.g., D:\PhD Docs\IELTS.pdf" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mdKeywords">Sync Keywords (comma-separated)</label>
+          <input type="text" id="mdKeywords" placeholder="e.g., ielts, toefl, english" />
+          <small class="muted">Used when syncing this Ready document to matching university requirements.</small>
+        </div>
+        <div class="form-group">
+          <label for="mdNotes">Notes</label>
+          <textarea id="mdNotes" rows="3" placeholder="Attestation details, band score, notary reminder..."></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close="masterDocModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Document</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation (Pixel 7 Pro / Phones) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
+    <button class="mb-item active" data-view="dashboard">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="mb-item" data-view="programs">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Univs</span>
+    </button>
+    <button class="mb-item" data-view="explorer">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>Live</span>
+    </button>
+    <button class="mb-item" data-view="requirements">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Reqs</span>
+    </button>
+    <button class="mb-item" data-view="calendar">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Dates</span>
+    </button>
+  </nav>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
